@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>COSMOS-X OMNI v4 | Orbital Command System</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--glow:#00f3ff;--danger:#ff3e3e;--bg:#020617;--panel:rgba(15,23,42,.95)}
+body{margin:0;background:var(--bg);color:var(--glow);font-family:Consolas,monospace;overflow:hidden}
+#ui{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;padding:20px;box-sizing:border-box;display:flex;flex-direction:column}
+.panel{background:var(--panel);border:1px solid #334155;border-left:5px solid var(--glow);padding:15px;margin-bottom:15px;width:340px;pointer-events:auto}
+.danger{border-left-color:var(--danger);color:var(--danger)}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #334155;margin-bottom:15px}
+.title{font-size:1.3rem;text-shadow:0 0 10px var(--glow)}
+.val{float:right;color:white}
+#log{height:140px;overflow:hidden;font-size:.7rem;border-top:1px solid #334155;margin-top:10px;padding-top:10px}
+</style>
+</head>
+
+<body>
+
+<div id="ui">
+
+<header>
+<div class="title">COSMOS‑X OMNI v4</div>
+<div>GLOBAL SSA NETWORK</div>
+</header>
+
+<div class="panel">
+<b>ORBITAL DOMAIN</b>
+<div style="margin-top:10px">
+Satellites <span class="val" id="satCount">--</span><br>
+Debris <span class="val" id="debCount">--</span><br>
+Risk Level <span class="val" id="risk">LOW</span>
+</div>
+</div>
+
+<div class="panel danger">
+<b>CONJUNCTION ALERTS</b>
+<div id="alerts">AI scan initializing...</div>
+</div>
+
+<div style="flex-grow:1"></div>
+
+<div class="panel" style="width:520px;border-left:none;border-bottom:5px solid var(--glow)">
+<b>LIVE TELEMETRY STREAM</b>
+<div id="log">Booting orbital AI core...<br></div>
+</div>
+
+</div>
+
+<script src="orbit-engine.js"></script>
+<script src="tle-loader.js"></script>
+<script src="telemetry-stream.js"></script>
+<script src="ai-conjunction.js"></script>
+<script src="websocket-gateway.js"></script>
+
+</body>
+</html>
